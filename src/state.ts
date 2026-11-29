@@ -9,6 +9,8 @@ rl: Interface
 
 export function commandExit(){
     console.log("Closing the Pokedex... Goodbye!")
+    let state = initState()
+    state.rl.close()
     process.exit(0)
 }
 
@@ -16,8 +18,9 @@ export function commandHelp(){
     console.log('Welcome to the Pokedex!') 
     console.log("Usage:")
 
-    let command = getCommands()
-    for(const [key,value] of Object.entries(command)){
+    let command = initState()
+
+    for(const [key,value] of Object.entries(command.tem)){
         console.log(`${key}: ${value.description}`)
     }
 }

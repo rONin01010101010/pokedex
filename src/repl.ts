@@ -2,6 +2,7 @@ import { createInterface } from 'node:readline';
 import { on, EventEmitter } from 'node:events';
 import process from 'node:process';
 
+import {initState} from './state.js'
 import {CLICommand} from './state.js'
 
 export function cleanInput(input: string): string[]{
@@ -44,22 +45,19 @@ export function getCommands(): Record<string, CLICommand> {
     }
   };
 }
+let state = initState()
 
 export function startREPL(){
 const ee = new EventEmitter()
-const rl  = createInterface({
-    input: process.stdin,
-    output: process.stdout,
-    prompt: "Pokedex >"
-})
+
+const rl = state.rl
 
 
 rl.prompt()
 
 rl.on('line', (input) => {
     let ot = cleanInput(input)
-    let command = getCommands()
-
+    let command = state.tem   
     
         for(const [key,value] of Object.entries(command)){
            if(ot[0] == value.name){
