@@ -1,5 +1,7 @@
 import {getCommands} from './repl.js'
 import { createInterface, type Interface } from "readline";
+import { getShallowLocations } from './poke.js'
+
 
 export type State =
 {
@@ -49,6 +51,12 @@ export function initState(){
         name: "help",
         description: "Displays a help message",
         callback: commandHelp
+    },
+
+    map: {
+        name:"map",
+        description: "Returns pokemon location areas",
+        callback: getShallowLocations
     }
   };
 

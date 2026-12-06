@@ -4,6 +4,7 @@ import process from 'node:process';
 
 import {initState} from './state.js'
 import {CLICommand} from './state.js'
+import { getShallowLocations } from './poke.js'
 
 export function cleanInput(input: string): string[]{
     return input
@@ -42,7 +43,12 @@ export function getCommands(): Record<string, CLICommand> {
         name: "help",
         description: "Displays a help message",
         callback: commandHelp
-    }
+    }, 
+     map: {
+            name:"map",
+            description: "Returns pokemon location areas",
+            callback: getShallowLocations
+        }
   };
 }
 let state = initState()
@@ -68,7 +74,10 @@ rl.on('line', (input) => {
               if(value.name == 'help'){
                 commandHelp()
               }
-
+             
+              if(value.name == 'map'){
+                 getShallowLocations()
+              }
               else {
                 console.log("Unknown command")
               }
