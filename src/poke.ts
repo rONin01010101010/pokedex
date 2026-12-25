@@ -7,9 +7,11 @@ id: number,
 name: string
 }
 
-export type ShallowLocations = {
-areas: string[]
-}
+export const value = z.object({
+results: z.array(z.string())
+})
+
+export type ShallowLocations = z.infer<typeof value>
 
 export async function getlocation(): Promise<Location | undefined>{
 return undefined
@@ -31,12 +33,21 @@ if(!response.ok){
     throw new Error(`${response.status}`)
 }
 
-const data = await response.json()
+const data = await response.json() 
+
+for(let i = 0; i < data.results.length; i++){
+    console.log(data.results[i].name)
+}
+
+if(data != null){
+page + 1
+}
 
 return data
 } catch(error){
 console.log(error)
 return null
 }
+
 } 
 
